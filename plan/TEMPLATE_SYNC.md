@@ -42,6 +42,7 @@ After scripts run, adjust these in the **basic** repo (not in full):
 | `README.md` | Basic positioning; link to full template for Aspire/Spec Kit |
 | `AGENTS.md` | Drop "Optional stack removal" intro that references full-only scripts; keep **Template variants** and optional em-dash removal if you still ship that workflow |
 | `TEMPLATE.md` | Drop "Use the scripts on the **full** template"; describe basic Dev Container (`postStartCommand`: `dotnet dev-certs https --trust`) |
+| `scripts/` | Delete `remove-aspire.sh`, `remove-spec-kit.sh`, and `scripts/lib/` from basic. Keep `verify-no-em-dash.sh`, `remove-no-em-dash-ci.sh`, and `export-dev-cert-for-windows-host.sh` |
 
 Do not copy `<!-- BEGIN STACK:* -->` markers into basic; they exist only in full.
 
