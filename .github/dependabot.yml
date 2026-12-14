@@ -14,17 +14,29 @@ updates:
     labels:
       - dependencies
     ignore:
+      - dependency-name: "Microsoft.AspNetCore.*"
+        update-types:
+          - version-update:semver-major
+      - dependency-name: "Microsoft.EntityFrameworkCore.*"
+        update-types:
+          - version-update:semver-major
       - dependency-name: "Microsoft.Extensions.*"
         update-types:
           - version-update:semver-major
+      - dependency-name: "Npgsql.*"
+        update-types:
+          - version-update:semver-major
+      - dependency-name: "Aspire.*"
+        update-types:
+          - version-update:semver-major
     groups:
-      tests:
+      test-packages:
         patterns:
           - xunit*
+          - NSubstitute*
+          - coverlet*
           - Microsoft.NET.Test.Sdk
           - Microsoft.Testing.*
-          - coverlet*
-          - NSubstitute*
         update-types:
           - minor
           - patch
@@ -34,16 +46,47 @@ updates:
         update-types:
           - minor
           - patch
+      aspnetcore:
+        patterns:
+          - Microsoft.AspNetCore.*
+        update-types:
+          - minor
+          - patch
+      entity-framework:
+        patterns:
+          - Microsoft.EntityFrameworkCore.*
+        update-types:
+          - minor
+          - patch
+      npgsql:
+        patterns:
+          - Npgsql.*
+        update-types:
+          - minor
+          - patch
+      aspire:
+        patterns:
+          - Aspire.*
+        update-types:
+          - minor
+          - patch
+      azure:
+        patterns:
+          - Azure.*
+          - Microsoft.Azure.*
+        update-types:
+          - minor
+          - patch
+      opentelemetry:
+        patterns:
+          - OpenTelemetry.*
+        update-types:
+          - minor
+          - patch
       analyzers:
         patterns:
           - "*Analyzers*"
           - Microsoft.CodeAnalysis.*
-        update-types:
-          - minor
-          - patch
-      other:
-        patterns:
-          - "*"
         update-types:
           - minor
           - patch

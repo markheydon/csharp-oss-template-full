@@ -83,48 +83,43 @@ Open the repo in **GitHub Codespaces** or **Dev Containers**, then run build/tes
 | `spec-kit` | Specify CLI and Python tooling for Spec Kit |
 <!-- END STACK:SPECKIT -->
 | `dev-agent-tools` | `rg`, `fd`, `jq`, and similar CLI defaults for agents ([replaces legacy `copilot-likes`](https://github.com/markheydon/devcontainer-features)) |
-| `github-cli`, `cursor-cli` | GitHub and Cursor CLI |
+| `solo-dev-vault` | Solo Vault CLI for secrets in dev ([markheydon/devcontainer-features](https://github.com/markheydon/devcontainer-features)) |
+| `github-cli`, `cursor-cli` | GitHub and Cursor CLI ([markheydon/devcontainer-features](https://github.com/markheydon/devcontainer-features)) |
 
 Extensions: `ms-dotnettools.csdevkit`.
 <!-- BEGIN STACK:ASPIRE -->
 Also `microsoft-aspire.aspire-vscode`. `postStartCommand`: `aspire certs trust --non-interactive`.
 <!-- END STACK:ASPIRE -->
 
-**Feature lock file:** the first successful Dev Container build may create `.devcontainer/devcontainer-lock.json`. Commit it if you want pinned features and Dependabot `devcontainers` updates; otherwise add it to `.gitignore`.
+**Feature lock file:** this template commits [`.devcontainer/devcontainer-lock.json`](.devcontainer/devcontainer-lock.json) so Dependabot `devcontainers` updates have a pin. Rebuild the container after feature changes to refresh the lock.
 
 **HTTPS from a Dev Container on WSL:** certs are set up via `.devcontainer/setup-dotnet-dev-cert.sh`. For the Windows host, run `scripts/export-dev-cert-for-windows-host.sh` and import the cert. Output goes under `.local/` (gitignored).
 
-### Optional stack removal
+See [section 5](#5-decide-optional-stacks-template-scaffolding) for stack decisions and scaffolding cleanup.
 
-Use the scripts on the **full** template. The same guidance is in [AGENTS.md](AGENTS.md).
+## 5. Decide optional stacks (template scaffolding)
 
-<!-- BEGIN STACK:ASPIRE -->
-#### Aspire
+The `scripts/remove-*.sh` scripts are **one-time fork tools**, not permanent project utilities. Tell your agents (and follow yourself) which optional stacks you keep so they do not treat remove scripts as ongoing maintenance.
 
-```bash
-bash scripts/remove-aspire.sh
-```
+| If you | Run once |
+| --- | --- |
+| Do not need Aspire | `bash scripts/remove-aspire.sh` |
+| Do not need Spec Kit | `bash scripts/remove-spec-kit.sh` |
+| Do not want em-dash CI | `bash scripts/remove-no-em-dash-ci.sh` |
 
-Commit, then run build/test.
+After each run: commit, build, and test per [AGENTS.md](AGENTS.md).
 
-<!-- END STACK:ASPIRE -->
-<!-- BEGIN STACK:SPECKIT -->
-#### Spec Kit
+**When all stack choices are settled**, delete scaffolding from your **product** repo (not required in [csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full)):
 
-```bash
-bash scripts/remove-spec-kit.sh
-```
+- `scripts/remove-*.sh` and `scripts/lib/`
+- `.github/workflows/verify-stack-scripts.yml`
+- References in `README.md` / `AGENTS.md` optional-stack sections
 
-Commit, then run build/test.
+Details: [scripts/README.md](scripts/README.md). Do not list remove scripts in `GOALS.md` or `SCOPE.md`.
 
-<!-- END STACK:SPECKIT -->
-#### Em dash CI rule
+**Staying current with template governance:** in a downstream fork, use the Cursor command [`.cursor/commands/sync-from-oss-template.md`](.cursor/commands/sync-from-oss-template.md) to align shared skills, rules, and policies with `main` on [csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full). Manifest: [plan/TEMPLATE_UPSTREAM.md](plan/TEMPLATE_UPSTREAM.md).
 
-```bash
-bash scripts/remove-no-em-dash-ci.sh
-```
-
-## 5. Using as a private repository
+## 6. Using as a private repository
 
 The same scaffold works for private repos; you do not need a separate template.
 
