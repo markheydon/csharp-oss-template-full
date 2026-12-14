@@ -21,15 +21,21 @@ dotnet test Repo.slnx -c Release --no-build
 
 | Path | Purpose |
 |------|---------|
-| `GOALS.md`, `SCOPE.md`, `CONVENTIONS.md` | Product and coding context for humans and agents |
+| `Repo.slnx`, `src/`, `tests/` | Sample placeholder projects (`Acme.Project`); rename after fork ([TEMPLATE.md](TEMPLATE.md)) |
+| `GOALS.md`, `SCOPE.md`, `CONVENTIONS.md` | Context for this template (forks replace goals/scope for their product) |
 | `AGENTS.md` | Operating rules for coding agents |
+| `CONTRIBUTING.md` | Verify commands and pull request expectations |
+| `TEMPLATE.md` | Post-fork setup checklist |
+| `docs/` | Optional contributor docs index ([docs/README.md](docs/README.md)) |
 | `.agents/skills/` | Agent Skills (`SKILL.md` per folder), including `update-dependencies` for train-aware version bumps |
 | `.cursor/rules/`, `.cursor/commands/` | Cursor rules and commands (`update-dependabot`, `sync-from-oss-template` for downstream alignment) |
-| `.devcontainer/` | Dev Container for local VS Code / GitHub Codespaces |
+| `.devcontainer/` | Dev Container (Aspire CLI, Spec Kit feature, and related tooling on the full template) |
 | `scripts/remove-*.sh` | **Template scaffolding only** - run once per fork if a stack is unwanted, then delete (see [scripts/README.md](scripts/README.md)) |
 | `scripts/verify-no-em-dash.sh` | Long-lived documentation style check |
-| `plan/` | Release and PR policy |
+| `plan/` | Release, PR policy, basic-template sync, upstream manifest |
 | `adr/` | Architectural decision records |
+
+Aspire and Spec Kit are ready in the container and agent plugins; add an AppHost or Spec Kit assets in your fork when you need them ([TEMPLATE.md](TEMPLATE.md) sections 3-5).
 
 Private repositories can use the same layout; see [TEMPLATE.md](TEMPLATE.md) (section 5).
 

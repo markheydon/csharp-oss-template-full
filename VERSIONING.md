@@ -1,7 +1,7 @@
 # Versioning Policy
 
-**Project:** Acme.Project
-**Last updated:** (date)
+**Project:** csharp-oss-template-full (forks retitle for their product)
+**Last updated:** 2025-12-14
 
 ---
 

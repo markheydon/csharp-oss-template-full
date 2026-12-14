@@ -159,7 +159,7 @@ All agent-authored pull requests require human review before merge.
 | Template | Repository |
 | --- | --- |
 | Full (Aspire, Spec Kit, optional stack removal scripts) | [csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full) |
-| Basic (minimal Dev Container; this repo when refreshed from full) | [csharp-oss-template](https://github.com/markheydon/csharp-oss-template) |
+| Basic (minimal Dev Container; synced from full per [plan/TEMPLATE_SYNC.md](plan/TEMPLATE_SYNC.md)) | [csharp-oss-template](https://github.com/markheydon/csharp-oss-template) |
 
 ## Optional stacks (template scaffolding)
 

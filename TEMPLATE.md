@@ -37,7 +37,7 @@ Define this when you grow beyond the README. The template does not prescribe a p
 
 - In **`GOALS.md`** or **`SCOPE.md`**, state who each channel is for (contributors, library integrators, app users, operators).
 - **`README.md`** remains the repository front door (evaluate, clone, build).
-- **Extended docs** can live in `docs/` (for example GitHub Pages from `/docs`), a separate folder such as `website/` (Hugo or another static site), or an external host; record the choice in project context so agents place new markdown correctly.
+- **Extended docs** can live in `docs/` (start from [docs/README.md](docs/README.md); for example GitHub Pages from `/docs`), a separate folder such as `website/` (Hugo or another static site), or an external host; record the choice in project context so agents place new markdown correctly.
 - In-repo writing follows the [`project-documentation`](.agents/skills/project-documentation/) skill (Diátaxis types and [placement guide](.agents/skills/project-documentation/references/document-placement.md)). A product site in `website/` is a downstream concern; wire publishing in CI when needed.
 
 ## 3. Agents and tooling
@@ -57,7 +57,7 @@ Run `specify init` when you want Spec Kit assets (`.specify/`, `.cursor/skills/s
 
 <!-- END STACK:SPECKIT -->
 <!-- BEGIN STACK:ASPIRE -->
-The same [`.cursor/settings.json`](.cursor/settings.json) enables **aspire-skills/aspire** on the full template.
+The same [`.cursor/settings.json`](.cursor/settings.json) enables **aspire-skills/aspire** on the full template. The sample solution does not include an AppHost until you add one (for example with `aspire init` / `aspire new` for your app).
 <!-- END STACK:ASPIRE -->
 Keep `AGENTS.md` aligned with how you actually work. Add skills under `.agents/skills/` when you repeat a workflow.
 

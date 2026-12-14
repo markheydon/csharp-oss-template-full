@@ -4,7 +4,7 @@ This repository is the **full** C# OSS template. The [basic template](https://gi
 
 The `scripts/remove-*.sh` scripts and `scripts/lib/` are **template maintainer tooling** (fork scaffolding and basic-template generation). Downstream product repos should delete them after optional-stack decisions are final; see [scripts/README.md](scripts/README.md).
 
-Read [GOALS.md](GOALS.md), [SCOPE.md](SCOPE.md), [CONVENTIONS.md](CONVENTIONS.md), and [VERSIONING.md](VERSIONING.md).
+Read [GOALS.md](GOALS.md), [SCOPE.md](SCOPE.md), [CONVENTIONS.md](CONVENTIONS.md), [VERSIONING.md](VERSIONING.md), and [docs/README.md](docs/README.md) when adding extended documentation.
 
 ## Development
 
