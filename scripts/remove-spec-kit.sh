@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Template scaffolding only: remove optional Spec Kit stack once per fork. Delete this script (and scripts/lib/) from product repos after stack decisions are final; see scripts/README.md.
 set -euo pipefail
 
 dry_run=false

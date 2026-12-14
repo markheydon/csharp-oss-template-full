@@ -2,8 +2,8 @@
 
 # Conventions
 
-**Project:** Acme.Project
-**Last updated:** (date)
+**Project:** csharp-oss-template-full (sample code uses **Acme.Project** until renamed per [TEMPLATE.md](TEMPLATE.md))
+**Last updated:** 2025-12-14
 
 When in doubt, follow this file. Significant architecture changes need an ADR.
 
@@ -13,13 +13,15 @@ When in doubt, follow this file. Significant architecture changes need an ADR.
 
 ```
 src/
-└── Acme.Project/
+└── Acme.Project/          # placeholder library; rename after fork
 
 tests/
 └── Acme.Project.Tests/
+
+docs/                       # optional contributor depth (see docs/README.md)
 ```
 
-Add folders (`samples/`, `docs/`, Blazor projects, etc.) as the product grows. Update this section when layout changes.
+The full template wires **Aspire** and **Spec Kit** in the Dev Container and agent rules; it does not ship an AppHost or `specs/` tree until you add them (`aspire init`, `specify init`). Add folders (`samples/`, Blazor projects, AppHost, etc.) as the product grows. Update this section when layout changes.
 
 ---
 

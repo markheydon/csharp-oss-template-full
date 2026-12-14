@@ -47,6 +47,7 @@ UK English in documentation, comments, and user-facing text. Do not use the em d
 | --- | --- |
 | `create-architectural-decision-record` | Creating or major-updating an ADR |
 | `project-documentation` | Diátaxis and project-aware docs (README, `docs/`, placement) |
+| `update-dependencies` | Updating dependency versions while respecting pinned SDK/TFM and framework-aligned release trains |
 | `code-review` | PR or branch review before merge (see `.cursor/commands/loop-code-review.md`) |
 | `implementation-guardrails` | Non-trivial implementation, refactors, analyzer/build fixes, EF migrations, new abstractions - root-cause and proportionality discipline |
 | `dotnet-inspect` | Evidence-first .NET package and API investigation |
@@ -58,7 +59,7 @@ UK English in documentation, comments, and user-facing text. Do not use the em d
 | Implementation / architecture | `implementation-guardrails` + ADRs | `csharp-refactoring`, `csharp-expert`, `msbuild` for mechanical or build-specific work |
 | Pre-merge review | `code-review` | - |
 | Tests | `CONVENTIONS.md`, `.cursor/rules/testing.mdc` | `run-tests`, `platform-detection`, `code-testing`, `test-gap-analysis`; not `writing-mstest-tests` |
-| NuGet / CPM | Explicit user approval in this file | `convert-to-cpm` when maintaining `Directory.Packages.props` |
+| NuGet / CPM | Explicit user approval in this file for add/remove packages; version bumps follow `update-dependencies` | `convert-to-cpm` for CPM structure only |
 | EF Core | ADRs + conventions | `optimizing-ef-core-queries` |
 <!-- BEGIN STACK:ASPIRE -->
 | Aspire / AppHost | `aspire` plugin router + `dotnet-inspect` | - |
@@ -93,8 +94,8 @@ Do not unit-test Aspire AppHost resource modelling or orchestration.
 Do not add or remove NuGet packages unless the user has explicitly instructed that work. When implementation **does** introduce packages, or when you are explicitly maintaining central versions:
 
 - Add package versions only in `Directory.Packages.props`.
-- Pin each newly introduced package at the **latest stable version** available when it is added.
-- Before finishing dependency-related work, run `dotnet package list --outdated`, upgrade where appropriate, then run the full test suite after version changes.
+- Pin each newly introduced package at the **latest stable version** available when it is added, using the [`update-dependencies`](.agents/skills/update-dependencies/SKILL.md) skill for train-aware version selection (do not treat `dotnet package list --outdated` alone as sufficient; it reports feed-wide latest including incompatible trains).
+- After version changes, run the full test suite and the pull request verification commands in this file.
 
 <!-- BEGIN STACK:SPECKIT -->
 ## Spec Kit
@@ -125,6 +126,7 @@ Typical flow:
 <!-- END STACK:SPECKIT -->
 - **Documentation** (`**/*.md` except `adr/`): `project-documentation` skill.
 - **ADRs** (`adr/*.md`): ADR skill only.
+- **Template governance sync** (downstream forks only): [sync-from-oss-template.md](.cursor/commands/sync-from-oss-template.md) when aligning with [csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full) `main`.
 <!-- BEGIN STACK:SPECKIT -->
 - **Feature specs** (`specs/**`): Spec Kit skills and constitution when present.
 <!-- END STACK:SPECKIT -->
@@ -157,16 +159,20 @@ All agent-authored pull requests require human review before merge.
 | Template | Repository |
 | --- | --- |
 | Full (Aspire, Spec Kit, optional stack removal scripts) | [csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full) |
-| Basic (minimal Dev Container; this repo when refreshed from full) | [csharp-oss-template](https://github.com/markheydon/csharp-oss-template) |
+| Basic (minimal Dev Container; synced from full per [plan/TEMPLATE_SYNC.md](plan/TEMPLATE_SYNC.md)) | [csharp-oss-template](https://github.com/markheydon/csharp-oss-template) |
 
-## Optional stack removal
+## Optional stacks (template scaffolding)
 
-Remove optional stacks with repository scripts (full template only). Do not remove both stacks in one command; run each script separately when you are sure you do not need that stack.
+The `scripts/remove-*.sh` scripts are **one-time fork scaffolding** in the [full template](https://github.com/markheydon/csharp-oss-template-full). They are not ongoing product maintenance tools. See [`scripts/README.md`](scripts/README.md) and [`TEMPLATE.md`](TEMPLATE.md).
+
+**In this repository (template maintainer):** keep the scripts for [`plan/TEMPLATE_SYNC.md`](plan/TEMPLATE_SYNC.md) and CI ([`verify-stack-scripts.yml`](.github/workflows/verify-stack-scripts.yml)).
+
+**In a downstream product repo:** when the user states stack intent (during bootstrap or later), run the matching script once if a stack is not needed. After all stack choices are settled (kept and/or removed), **delete the scaffolding**: `scripts/remove-*.sh`, `scripts/lib/`, [`.github/workflows/verify-stack-scripts.yml`](.github/workflows/verify-stack-scripts.yml), and trim doc references. Do not describe remove scripts in `GOALS.md`, `SCOPE.md`, or ADRs. Do not keep remove scripts "for later" in a shipped product repo.
+
+Do not remove both Aspire and Spec Kit in one command; run each script separately when you are sure you do not need that stack.
 
 <!-- BEGIN STACK:ASPIRE -->
 ### Aspire
-
-Run:
 
 ```bash
 bash scripts/remove-aspire.sh
@@ -178,8 +184,6 @@ Then commit the result and run build/test. Leave `**/aspire.config.json` in `.gi
 <!-- BEGIN STACK:SPECKIT -->
 ### Spec Kit
 
-Run:
-
 ```bash
 bash scripts/remove-spec-kit.sh
 ```
@@ -188,8 +192,6 @@ Then commit the result and run build/test. If `specify init` already ran, the sc
 
 <!-- END STACK:SPECKIT -->
 ### Em dash CI rule
-
-Run:
 
 ```bash
 bash scripts/remove-no-em-dash-ci.sh
